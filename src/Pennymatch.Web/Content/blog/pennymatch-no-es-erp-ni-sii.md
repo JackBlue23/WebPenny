@@ -20,7 +20,7 @@ El peor coste de un middleware financiero no es el precio mensual: es el malente
 
 - Ingesta HMAC de Stripe, Shopify y Wise.  
 - Asientos PGC inmutables (668/768/129/477, 0,01 €, BCE en 3 capas).  
-- CSV / OAuth hacia Holded, Xero y QuickBooks.  
+- CSV universal de partida doble PGC hacia Holded, Xero y QuickBooks (importación; no conector API 1 clic).  
 - Velocidad de banco: O(1), Native AOT, idempotencia, SHA-256.  
 - Penny con **DeepSeek** como subencargado latente.
 
@@ -28,9 +28,9 @@ El peor coste de un middleware financiero no es el precio mensual: es el malente
 
 - Sustituir el ERP.  
 - Ser **software de facturación**: no emite facturas a clientes finales.  
-- Presentar modelos fiscales por usted.  
+- Presentar modelos fiscales ni SII/AEAT/Veri*factu por usted.  
 - Declarar **OpenAI** como subencargado.  
-- Presentar Lemon Squeezy / Paddle como «el destino del libro» — son el MoR de la **cuota SaaS** (Lemon activo; Paddle en contingencia).
+- Presentar Lemon Squeezy como «el destino del libro» — es el MoR de la **cuota SaaS**. Stripe/Shopify/Wise son fuentes a conciliar.
 
 ## Planes con techo
 

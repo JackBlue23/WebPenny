@@ -92,13 +92,13 @@ public sealed class DocsCatalogService
             Es: new DocCopy(
                 Title: "Export CSV e importación en Holded, Xero y QuickBooks",
                 Summary:
-                "Pasos para descargar pennymatch_report / xero / quickbooks journals e importarlos en tu ERP. OAuth QBO/Xero opcional; Holded vive del CSV.",
+                "Pasos para descargar pennymatch_report / xero / quickbooks journals e importarlos en tu ERP. CSV universal PGC (sin conector API 1 clic); Holded/Xero/QB vía importación.",
                 Audience: "Admin · Contable",
                 Category: "ERP"),
             En: new DocCopy(
                 Title: "CSV export and import into Holded, Xero, and QuickBooks",
                 Summary:
-                "Steps to download pennymatch_report / xero / quickbooks journals and import them into your ERP. Optional QBO/Xero OAuth; Holded runs on CSV.",
+                "Steps to download pennymatch_report / xero / quickbooks journals and import them into your ERP. Universal PGC CSV (no one-click API connector); Holded/Xero/QB via import.",
                 Audience: "Admin · Bookkeeper",
                 Category: "ERP")),
         new(

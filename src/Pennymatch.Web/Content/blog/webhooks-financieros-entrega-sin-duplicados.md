@@ -29,4 +29,4 @@ Responde rápido al emisor, consulta límites Growth/Pro/Enterprise en caché ca
 
 ## Qué no meter aquí
 
-No mezcles emisión de facturas ni modelos fiscales en el receptor. El impuesto de Shopify, si viene en origen, se mapea a cuenta **477**. Holded/Xero/QuickBooks reciben el CSV o el publish OAuth — otro dominio. Guía: [ingesta HMAC](/docs/webhooks-hmac).
+No mezcles emisión de facturas ni modelos fiscales (ni SII/AEAT/Veri*factu) en el receptor. El impuesto de Shopify, si viene en origen, se mapea a cuenta **477**. Holded/Xero/QuickBooks reciben el **CSV** de partida doble — otro dominio. Guía: [ingesta HMAC](/docs/webhooks-hmac).

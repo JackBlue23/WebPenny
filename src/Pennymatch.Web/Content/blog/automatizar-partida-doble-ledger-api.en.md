@@ -23,7 +23,7 @@ Pennymatch is **not an ERP and not invoicing software**: it does not issue invoi
 2. Materialize **immutable PGC double-entry journals** (0.01 tolerance, no duplicate entries).
 3. Export **universal CSVs** ready for your advisor’s ERP.
 
-Lemon Squeezy (active) and Paddle Billing v2 (contingency) collect Pennymatch’s **SaaS fee** as Merchant of Record. They are not the product’s accounting destination.
+**Lemon Squeezy** collects Pennymatch’s **SaaS fee** as Merchant of Record. It is not the product’s accounting destination; Stripe/Shopify/Wise are the sources to reconcile.
 
 ## From raw payment event to Posted journal
 

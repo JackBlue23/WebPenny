@@ -21,11 +21,11 @@ Debe atravesar autenticación, autorización, persistencia y colas (`HasQueryFil
 
 ## RBAC del camino caliente
 
-Admin publica Ready → Posted; Bookkeeper mapea cuentas; ReadOnly audita. Rotar un secreto HMAC no es lo mismo que conectar OAuth de Xero.
+Admin publica Ready → Posted; Bookkeeper mapea cuentas; ReadOnly audita. Rotar un secreto HMAC no es lo mismo que un conector API al ERP: el destino sigue siendo CSV → Holded/Xero/QuickBooks.
 
 ## Huellas, AOT y subencargados
 
-Claves de idempotencia SHA-256 ligadas al tenant; cadena de auditoría append-only. Cliente Native AOT. En el aviso legal: PostgreSQL, Redis/Garnet y **DeepSeek** para Penny (latente). **Cero OpenAI**. Lemon Squeezy / Paddle son MoR de la cuota SaaS, no del libro.
+Claves de idempotencia SHA-256 ligadas al tenant; cadena de auditoría append-only. Cliente Native AOT. En el aviso legal: PostgreSQL, Redis/Garnet y **DeepSeek** para Penny (latente). **Cero OpenAI**. **Lemon Squeezy** es el MoR de la cuota SaaS, no del libro.
 
 ## Límites claros
 

@@ -113,14 +113,14 @@ internal static class SiteCatalog
         ["Adv.Card3Kicker"] = "Velocidad y auditoría",
         ["Adv.Card3Title"] = "O(1), Native AOT y SHA-256 encadenado",
         ["Adv.Card3Body"] =
-            "Scripts frágiles y exports sin huella no resisten una revisión. Pennymatch ingiere en O(1) con idempotencia atómica, sella asientos Posted con cadena SHA-256 y exporta CSV a Holded, Xero y QuickBooks. Operación auditable sin sustituir tu ERP.",
+            "Scripts frágiles y exports sin huella no resisten una revisión. Pennymatch ingiere en O(1) con idempotencia atómica, sella asientos Posted con cadena SHA-256 y exporta CSV universales de partida doble (668/768/129/477, tol. 0,01 €) listos para importar en Holded, Xero o QuickBooks. Operación auditable sin sustituir tu ERP.",
         ["Adv.Disclaimer"] =
-            "<strong>Qué NO incluye:</strong> Pennymatch <strong>no es un ERP ni software de facturación</strong>: no emite facturas, no presenta modelos fiscales y no reemplaza Holded, Xero ni QuickBooks. Es middleware de partida doble hacia tu libro. La suscripción SaaS se cobra vía Lemon Squeezy (MoR activo; Paddle Billing v2 en contingencia).",
+            "<strong>Qué hace:</strong> concilia Stripe, Shopify y Wise → asientos PGC inmutables → CSV para tu ERP. <strong>Qué NO hace:</strong> no es un ERP ni software de facturación; no emite facturas a tus clientes; no presenta modelos fiscales ni SII/AEAT/Veri*factu; no reemplaza Holded, Xero ni QuickBooks. La suscripción SaaS la cobra <strong>Lemon Squeezy</strong> (Merchant of Record). Stripe/Shopify/Wise son fuentes a conciliar, no el cobro del plan.",
 
-        // Pricing (aligned with Pennymatch Client TarifasCatalog)
+        // Pricing (aligned with Pennymatch Client TarifasCatalog — Lemon MoR)
         ["Pricing.Title"] = "Planes transparentes con topes de seguridad garantizados",
         ["Pricing.TrialNote"] =
-            "Pruébalo gratis durante el primer mes. Se requiere tarjeta para activar la automatización mediante Stripe Checkout, pero puedes cancelar con un solo clic en cualquier momento antes del día 30.",
+            "Pruébalo gratis durante el primer mes. Lemon Squeezy (Merchant of Record) gestiona el cobro de la suscripción; puedes cancelar con un solo clic en cualquier momento antes del día 30.",
         ["Pricing.StartTrial"] = "Empezar prueba gratis",
         ["Pricing.TrialHint"] = "30 días gratis · Sin cargos hoy",
         ["Pricing.BillingAria"] = "Ciclo de facturación",
@@ -134,41 +134,41 @@ internal static class SiteCatalog
         ["Pricing.PerYear"] = "/ año",
         ["Pricing.Recommended"] = "Recomendado",
         ["Pricing.Footnote"] =
-            "Precios regionalizados. Las suscripciones se procesan en la moneda local de tu pasarela de pago según la ubicación de tu empresa a través de Stripe.",
+            "Precios regionalizados. Lemon Squeezy (Merchant of Record) cobra la suscripción de Pennymatch. Stripe, Shopify y Wise son fuentes de datos a conciliar, no la pasarela de la cuota SaaS.",
         ["Pricing.Growth.Name"] = "Plan Growth",
         ["Pricing.Growth.Summary"] = "Ideal para tiendas en crecimiento.",
         ["Pricing.Growth.F1"] = "Hasta 1.000 transacciones/mes",
         ["Pricing.Growth.F2"] = "Facturación < 50.000 €/mes",
-        ["Pricing.Growth.F3"] = "Conciliación Shopify ↔ Stripe en un clic",
+        ["Pricing.Growth.F3"] = "Conciliación Shopify ↔ Stripe vía webhooks HMAC",
         ["Pricing.Growth.F4"] = "Tope de seguridad que pausa la ingesta al límite",
-        ["Pricing.Growth.F5"] = "Exportación CSV a Holded, Xero y QuickBooks",
+        ["Pricing.Growth.F5"] = "CSV PGC 668/768/129/477 (tol. 0,01 €) para Holded, Xero y QuickBooks",
         ["Pricing.Pro.Name"] = "Plan Pro",
-        ["Pricing.Pro.Summary"] = "Para operaciones que ya cruzan umbrales multi-divisa.",
+        ["Pricing.Pro.Summary"] = "Para operaciones multi-divisa con onboarding white-glove.",
         ["Pricing.Pro.F1"] = "Hasta 5.000 transacciones/mes",
         ["Pricing.Pro.F2"] = "Facturación 50k € – 250k €/mes",
         ["Pricing.Pro.F3"] = "Soporte multi-divisa y descuadres Stripe",
-        ["Pricing.Pro.F4"] = "Prioridad de cola frente a Growth",
-        ["Pricing.Pro.F5"] = "Exportación CSV a Holded, Xero y QuickBooks",
+        ["Pricing.Pro.F4"] = "Onboarding white-glove: mapeo PGC + webhooks HMAC",
+        ["Pricing.Pro.F5"] = "CSV PGC 668/768/129/477 (tol. 0,01 €) para Holded, Xero y QuickBooks",
         ["Pricing.Enterprise.Name"] = "Plan Enterprise",
-        ["Pricing.Enterprise.Summary"] = "Blindaje técnico de capacidad para marcas consolidadas.",
+        ["Pricing.Enterprise.Summary"] = "Blindaje de capacidad con acompañamiento white-glove.",
         ["Pricing.Enterprise.F1"] = "Hasta 20.000 transacciones/mes",
         ["Pricing.Enterprise.F2"] = "Facturación 250k € – 1M €/mes",
-        ["Pricing.Enterprise.F3"] = "Capacidad reservada para picos de campaña",
+        ["Pricing.Enterprise.F3"] = "White-glove: mapeo PGC, webhooks y picos de campaña",
         ["Pricing.Enterprise.F4"] = "Techo finito: nunca un plan ilimitado opaco",
-        ["Pricing.Enterprise.F5"] = "Exportación CSV a Holded, Xero y QuickBooks",
+        ["Pricing.Enterprise.F5"] = "CSV PGC 668/768/129/477 (tol. 0,01 €) para Holded, Xero y QuickBooks",
 
         // Docs teaser
         ["DocsTeaser.Kicker"] = "Manuales",
         ["DocsTeaser.Title"] = "Docs para CTOs, contables y PMs",
         ["DocsTeaser.Lead"] =
-            "Quickstart, conectores HMAC, motor PGC 668/768/129, FX BCE, import CSV al ERP, límites de alcance y seguridad — copy operativo, no marketing vacío.",
+            "Quickstart, webhooks HMAC, motor PGC 668/768/129/477, FX BCE en 3 capas, CSV universal al ERP, límites de alcance y seguridad — copy operativo, no marketing vacío.",
         ["DocsTeaser.All"] = "Ver todos los manuales",
 
         // CTA band
         ["Cta.Kicker"] = "Prueba gratuita",
         ["Cta.Title"] = "Asienta tu primer payout en minutos",
         ["Cta.Lead"] =
-            "Regístrate, conecta Stripe, Shopify o Wise y publica el primer borrador PGC hacia CSV — sin scripts frágiles ni céntimos perdidos en Excel.",
+            "Regístrate, conecta Stripe, Shopify o Wise como fuentes y exporta el primer borrador PGC en CSV — sin scripts frágiles ni céntimos perdidos en Excel. Cobro del plan vía Lemon Squeezy.",
 
         // Home meta
         ["Home.Title"] = "Pennymatch — Middleware PGC para Stripe, Shopify y Wise",
@@ -223,7 +223,7 @@ internal static class SiteCatalog
 
         // Footer
         ["Footer.Blurb"] =
-            "Middleware técnico: Stripe, Shopify y Wise → asientos PGC inmutables → CSV para Holded, Xero y QuickBooks. No es un ERP ni software de facturación; no emite facturas ni presenta modelos fiscales. SaaS facturado vía Lemon Squeezy.",
+            "Middleware técnico: Stripe, Shopify y Wise (fuentes) → asientos PGC inmutables → CSV universal para Holded, Xero y QuickBooks. No es un ERP ni software de facturación; no emite facturas ni presenta modelos fiscales ni SII/AEAT/Veri*factu. SaaS cobrado por Lemon Squeezy (MoR).",
         ["Footer.Product"] = "Producto",
         ["Footer.Resources"] = "Recursos",
         ["Footer.Manuals"] = "Manuales",
@@ -315,13 +315,13 @@ internal static class SiteCatalog
         ["Adv.Card3Kicker"] = "Speed and audit",
         ["Adv.Card3Title"] = "O(1), Native AOT, chained SHA-256",
         ["Adv.Card3Body"] =
-            "Fragile scripts and unsigned exports fail review. Pennymatch ingests in O(1) with atomic idempotency, seals Posted journals with a SHA-256 chain, and exports CSV to Xero, QuickBooks, and Holded. Auditable operations without replacing your ERP.",
+            "Fragile scripts and unsigned exports fail review. Pennymatch ingests in O(1) with atomic idempotency, seals Posted journals with a SHA-256 chain, and exports universal double-entry CSVs (668/768/129/477, 0.01 tolerance) ready to import into Xero, QuickBooks, or Holded. Auditable operations without replacing your ERP.",
         ["Adv.Disclaimer"] =
-            "<strong>What it is not:</strong> Pennymatch is <strong>not an ERP and not invoicing software</strong>: it does not issue invoices, file tax returns, or replace Xero, QuickBooks, or Holded. It is double-entry middleware into your books. The SaaS fee is billed via Lemon Squeezy (active MoR; Paddle Billing v2 as contingency).",
+            "<strong>What it does:</strong> reconciles Stripe, Shopify, and Wise → immutable PGC journals → CSV for your ERP. <strong>What it does not:</strong> not an ERP and not invoicing software; does not issue customer invoices; does not file tax returns or SII/AEAT/Veri*factu; does not replace Xero, QuickBooks, or Holded. The SaaS fee is billed by <strong>Lemon Squeezy</strong> (Merchant of Record). Stripe/Shopify/Wise are ledger sources, not the plan checkout.",
 
         ["Pricing.Title"] = "Transparent plans with guaranteed safety caps",
         ["Pricing.TrialNote"] =
-            "Try it free for the first month. A card is required to activate automation via Stripe Checkout, but you can cancel in one click any time before day 30.",
+            "Try it free for the first month. Lemon Squeezy (Merchant of Record) collects the SaaS fee; you can cancel in one click any time before day 30.",
         ["Pricing.StartTrial"] = "Start free trial",
         ["Pricing.TrialHint"] = "30 days free · No charges today",
         ["Pricing.BillingAria"] = "Billing cycle",
@@ -335,39 +335,39 @@ internal static class SiteCatalog
         ["Pricing.PerYear"] = "/ yr",
         ["Pricing.Recommended"] = "Recommended",
         ["Pricing.Footnote"] =
-            "Regionalized pricing. Subscriptions are processed in your payment gateway’s local currency based on your company location via Stripe.",
+            "Regionalized pricing. Lemon Squeezy (Merchant of Record) bills the Pennymatch subscription. Stripe, Shopify and Wise are ledger sources, not the SaaS payment gateway.",
         ["Pricing.Growth.Name"] = "Growth plan",
         ["Pricing.Growth.Summary"] = "Ideal for growing stores.",
         ["Pricing.Growth.F1"] = "Up to 1,000 transactions/month",
         ["Pricing.Growth.F2"] = "Billing under $50,000/month",
-        ["Pricing.Growth.F3"] = "Shopify ↔ Stripe reconciliation in one click",
+        ["Pricing.Growth.F3"] = "Shopify ↔ Stripe reconciliation via HMAC webhooks",
         ["Pricing.Growth.F4"] = "Safety cap that pauses ingest at the limit",
-        ["Pricing.Growth.F5"] = "CSV export to Holded, Xero, and QuickBooks",
+        ["Pricing.Growth.F5"] = "PGC CSV 668/768/129/477 (0.01 tol.) for Holded, Xero, and QuickBooks",
         ["Pricing.Pro.Name"] = "Pro plan",
-        ["Pricing.Pro.Summary"] = "For operations that already cross multi-currency thresholds.",
+        ["Pricing.Pro.Summary"] = "For multi-currency operations with white-glove onboarding.",
         ["Pricing.Pro.F1"] = "Up to 5,000 transactions/month",
         ["Pricing.Pro.F2"] = "Billing $50k – $250k/month",
         ["Pricing.Pro.F3"] = "Multi-currency support and Stripe imbalances",
-        ["Pricing.Pro.F4"] = "Queue priority over Growth",
-        ["Pricing.Pro.F5"] = "CSV export to Holded, Xero, and QuickBooks",
+        ["Pricing.Pro.F4"] = "White-glove onboarding: PGC mapping + HMAC webhooks",
+        ["Pricing.Pro.F5"] = "PGC CSV 668/768/129/477 (0.01 tol.) for Holded, Xero, and QuickBooks",
         ["Pricing.Enterprise.Name"] = "Enterprise plan",
-        ["Pricing.Enterprise.Summary"] = "Capacity shielding for established brands.",
+        ["Pricing.Enterprise.Summary"] = "Capacity shielding with white-glove guidance.",
         ["Pricing.Enterprise.F1"] = "Up to 20,000 transactions/month",
         ["Pricing.Enterprise.F2"] = "Billing $250k – $1M/month",
-        ["Pricing.Enterprise.F3"] = "Reserved capacity for campaign peaks",
+        ["Pricing.Enterprise.F3"] = "White-glove: PGC mapping, webhooks, and campaign peaks",
         ["Pricing.Enterprise.F4"] = "Finite ceiling: never an opaque unlimited plan",
-        ["Pricing.Enterprise.F5"] = "CSV export to Holded, Xero, and QuickBooks",
+        ["Pricing.Enterprise.F5"] = "PGC CSV 668/768/129/477 (0.01 tol.) for Holded, Xero, and QuickBooks",
 
         ["DocsTeaser.Kicker"] = "Manuals",
         ["DocsTeaser.Title"] = "Docs for CTOs, bookkeepers, and PMs",
         ["DocsTeaser.Lead"] =
-            "Quickstart, HMAC connectors, PGC 668/768/129 engine, ECB FX, ERP CSV import, scope limits, and security — operational copy, not empty marketing.",
+            "Quickstart, HMAC webhooks, PGC 668/768/129/477 engine, three-layer ECB FX, universal ERP CSV, scope limits, and security — operational copy, not empty marketing.",
         ["DocsTeaser.All"] = "View all manuals",
 
         ["Cta.Kicker"] = "Free trial",
         ["Cta.Title"] = "Post your first payout in minutes",
         ["Cta.Lead"] =
-            "Sign up, connect Stripe, Shopify, or Wise, and publish the first PGC draft to CSV — no fragile scripts, no cents lost in Excel.",
+            "Sign up, connect Stripe, Shopify, or Wise as sources, and export the first PGC draft as CSV — no fragile scripts, no cents lost in Excel. Plan billing via Lemon Squeezy.",
 
         ["Home.Title"] = "Pennymatch — double-entry middleware for Stripe, Shopify, and Wise",
         ["Home.Description"] =
@@ -418,7 +418,7 @@ internal static class SiteCatalog
         ["Newsletter.Submit"] = "Subscribe",
 
         ["Footer.Blurb"] =
-            "Technical middleware: multi-currency Stripe, Shopify, and Wise → immutable PGC journals → CSV for Xero, QuickBooks, and Holded. Not an ERP or invoicing software; no duplicate entries. SaaS billed via Lemon Squeezy.",
+            "Technical middleware: multi-currency Stripe, Shopify, and Wise (sources) → immutable PGC journals → universal CSV for Xero, QuickBooks, and Holded. Not an ERP or invoicing software; no customer invoices, no tax filings, no SII/AEAT/Veri*factu. SaaS billed by Lemon Squeezy (MoR).",
         ["Footer.Product"] = "Product",
         ["Footer.Resources"] = "Resources",
         ["Footer.Manuals"] = "Manuals",

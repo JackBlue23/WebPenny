@@ -23,7 +23,7 @@ Pennymatch **no es un ERP ni software de facturación**: no emite facturas, no p
 2. Materializar **asientos PGC inmutables** (partida doble, tolerancia 0,01 €).
 3. Exportar **CSV universales** listos para el ERP del gestor.
 
-Lemon Squeezy (activo) y Paddle Billing v2 (contingencia) cobran la **cuota SaaS** de Pennymatch como Merchant of Record. No son el destino contable del producto.
+**Lemon Squeezy** cobra la **cuota SaaS** de Pennymatch como Merchant of Record. No es el destino contable del producto; Stripe/Shopify/Wise son las fuentes a conciliar.
 
 ## De evento bruto a asiento Posted
 

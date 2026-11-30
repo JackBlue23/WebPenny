@@ -31,7 +31,7 @@ internal static class LegalCatalog
             new("1. General information",
                 $"[Company name]: {OperatorName}. [Tax ID / NIF]: {OperatorNif}. [Registered office]: {OperatorAddress} [Contact email]: {OperatorEmail}. {MercantileRegister} Single-member limited company (S.L.U.) formed under Spanish Act 18/2022 (Crea y Crece) with share capital of one euro. Pennymatch is a B2B SaaS operator. This notice is published under Spanish Act 34/2002 (LSSI-CE)."),
             new("2. Terms of use and purpose",
-                "Pennymatch is accounting middleware / bridge: it maps sales and collection events into immutable PGC double-entry journal drafts and optional connectors (QuickBooks Online, Xero, Holded). Lemon Squeezy, LLC is the primary Merchant of Record for the SaaS fee; Paddle Payments Ltd. may act as authorised contingency MoR under a feature flag. Access is limited to authorised tenant users. Misuse, scraping or reverse engineering is prohibited."),
+                "Pennymatch is accounting middleware / bridge: it maps sales and collection events into immutable PGC double-entry journal drafts and universal CSV exports compatible with QuickBooks Online, Xero and Holded. Lemon Squeezy, LLC is the Merchant of Record for the SaaS fee. Stripe, Shopify and Wise are ledger sources, not the plan checkout. Access is limited to authorised tenant users. Misuse, scraping or reverse engineering is prohibited."),
             new("3. Intellectual property",
                 "Software, trademarks, documentation, UI, connectors and know-how remain the exclusive property of Pennymatch or its licensors. The subscription grants a non-exclusive, non-transferable, tenant-scoped right of use. The customer retains ownership of its ledger data."),
             new("4. Disclaimer", AccountingDisclaimerEn),
@@ -43,7 +43,7 @@ internal static class LegalCatalog
             new("1. Información general",
                 $"[Nombre de la Empresa]: {OperatorName}. [CIF/NIF]: {OperatorNif}. [Domicilio Social]: {OperatorAddress} [Email de Contacto]: {OperatorEmail}. {MercantileRegister} Sociedad Limitada Unipersonal constituida al amparo de la Ley 18/2022 (Crea y Crece), con capital social de 1 euro. Pennymatch es un operador SaaS B2B. Este aviso se publica al amparo de la Ley 34/2002 (LSSI-CE)."),
             new("2. Condiciones de uso y objeto",
-                "Pennymatch es un middleware / puente contable: traduce eventos de ventas y cobros a borradores de asientos PGC (partida doble) y, en su caso, a conectores (QuickBooks Online, Xero, Holded). Lemon Squeezy, LLC es el Merchant of Record principal de la cuota SaaS; Paddle Payments Ltd. puede actuar como MoR de contingencia autorizado bajo un feature flag. El acceso queda limitado a usuarios autorizados del inquilino. Quedan prohibidos el uso indebido, el scraping y la ingeniería inversa."),
+                "Pennymatch es un middleware / puente contable: traduce eventos de ventas y cobros a borradores de asientos PGC (partida doble) y a CSV universales compatibles con QuickBooks Online, Xero y Holded. Lemon Squeezy, LLC es el Merchant of Record de la cuota SaaS. Stripe, Shopify y Wise son fuentes a conciliar, no el cobro del plan. El acceso queda limitado a usuarios autorizados del inquilino. Quedan prohibidos el uso indebido, el scraping y la ingeniería inversa."),
             new("3. Propiedad intelectual",
                 "El software, las marcas, la documentación, la interfaz, los conectores y el know-how son propiedad exclusiva de Pennymatch o de sus licenciantes. La suscripción otorga un derecho de uso no exclusivo, intransferible y limitado al inquilino. El cliente conserva la titularidad de los datos de su libro."),
             new("4. Exclusión de responsabilidad", AccountingDisclaimerEs),
@@ -57,11 +57,11 @@ internal static class LegalCatalog
             new("Controller and lawful basis",
                 "Nature of the Service: Pennymatch operates as pure technical middleware in the B2B domain that transforms raw Stripe, Shopify and Wise events into immutable PGC double-entry journal drafts, exporting universal CSV files compatible with Xero, QuickBooks and Holded. Source platforms belong to the Tenant’s ecosystem; Pennymatch acts as processor of the data the Tenant integrates and as controller of account credentials. Processing is based on contract performance (Art. 6(1)(b) GDPR) and, where required, legitimate interests in securing the platform (Art. 6(1)(f))."),
             new("Data categories and retention",
-                "We store identity (email, preferred language), tenant billing meters, OAuth tokens encrypted at rest with AES-256-GCM, inbound webhook payloads, journal drafts and immutable accounting audit logs. Append-only accounting audit logs are retained for six (6) years from period-end or tenant offboarding, under Spanish Commercial Code art. 30, unless a longer statutory period applies."),
+                "We store identity (email, preferred language), tenant billing meters, webhook HMAC secrets encrypted at rest with AES-256-GCM, inbound webhook payloads, journal drafts and immutable accounting audit logs. Append-only accounting audit logs are retained for six (6) years from period-end or tenant offboarding, under Spanish Commercial Code art. 30, unless a longer statutory period applies."),
             new("Rights",
                 $"Data subjects may request access, rectification, erasure, restriction, portability and objection by writing to {OperatorPrivacyEmail}. Supervisory authority complaints may be lodged with the AEPD (Spain) or the authority of the data subject's habitual residence."),
             new("Processor role (Art. 28 GDPR)",
-                "For tenant ledger, webhook and quota data, Pennymatch acts as processor. Authorised subprocessors include PostgreSQL, Redis/Garnet and Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) for the Penny assistant (latent while IsPennyAiEnabled is false). Lemon Squeezy, LLC and Paddle Payments Ltd. act as Merchant of Record (independent controllers) for the B2B SaaS fee. A material change of subprocessors will be notified in-product. Full list: /subprocessors."),
+                "For tenant ledger, webhook and quota data, Pennymatch acts as processor. Authorised subprocessors include PostgreSQL, Redis/Garnet and Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) for the Penny assistant (latent while IsPennyAiEnabled is false). Lemon Squeezy, LLC acts as Merchant of Record (independent controller) for the B2B SaaS fee. A material change of subprocessors will be notified in-product. Full list: /subprocessors."),
             new("Technical middleware disclaimer", AccountingDisclaimerEn)
         ]
         :
@@ -69,11 +69,11 @@ internal static class LegalCatalog
             new("Responsable y base jurídica",
                 "Naturaleza del Servicio: Pennymatch opera como un middleware técnico puro en el ámbito B2B que transforma eventos brutos de Stripe, Shopify y Wise en borradores de asientos PGC inmutables (partida doble), exportando archivos CSV universales compatibles con Xero, QuickBooks y Holded. Las plataformas de origen pertenecen al ecosistema del Tenant; Pennymatch actúa como encargado de los datos que el Tenant integra y como responsable de las credenciales de cuenta. Base: ejecución del contrato (art. 6.1.b RGPD) y, cuando proceda, interés legítimo de proteger la plataforma (art. 6.1.f)."),
             new("Categorías y conservación",
-                "Almacenamos identidad (email, idioma preferido), contadores de facturación, tokens OAuth cifrados en reposo con AES-256-GCM, payloads de webhooks, asientos en borrador y registros de auditoría contable inmutables. Los registros de auditoría contable son de solo inserción y se conservan seis (6) años desde el cierre del ejercicio o la baja del inquilino, conforme al art. 30 del Código de Comercio, salvo plazo legal superior."),
+                "Almacenamos identidad (email, idioma preferido), contadores de facturación, secretos HMAC de webhooks cifrados en reposo con AES-256-GCM, payloads de webhooks, asientos en borrador y registros de auditoría contable inmutables. Los registros de auditoría contable son de solo inserción y se conservan seis (6) años desde el cierre del ejercicio o la baja del inquilino, conforme al art. 30 del Código de Comercio, salvo plazo legal superior."),
             new("Derechos",
                 $"Los interesados pueden solicitar acceso, rectificación, supresión, limitación, portabilidad y oposición en {OperatorPrivacyEmail}. Pueden reclamar ante la AEPD o la autoridad de su residencia habitual."),
             new("Encargo de tratamiento (art. 28 RGPD)",
-                "Sobre el libro del inquilino, los webhooks y las cuotas, Pennymatch actúa como Encargado del Tratamiento. Subencargados autorizados: PostgreSQL, Redis/Garnet y Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) para el asistente Penny (latente mientras IsPennyAiEnabled sea falso). Lemon Squeezy, LLC y Paddle Payments Ltd. actúan como Merchant of Record (responsables independientes) para la cuota del SaaS B2B. Un cambio material de subencargados se notificará en el producto. Lista: /subencargados."),
+                "Sobre el libro del inquilino, los webhooks y las cuotas, Pennymatch actúa como Encargado del Tratamiento. Subencargados autorizados: PostgreSQL, Redis/Garnet y Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) para el asistente Penny (latente mientras IsPennyAiEnabled sea falso). Lemon Squeezy, LLC actúa como Merchant of Record (responsable independiente) para la cuota del SaaS B2B. Un cambio material de subencargados se notificará en el producto. Lista: /subencargados."),
             new("Exención de responsabilidad del middleware técnico", AccountingDisclaimerEs)
         ];
 
@@ -115,29 +115,29 @@ internal static class LegalCatalog
         ?
         [
             new("1. No advertising or analytics cookies",
-                "This marketing site does not use Hotjar, Google Analytics or advertising cookies. Product checkout scripts (Lemon Squeezy / Paddle) are not injected on this site at boot."),
+                "This marketing site does not use Hotjar, Google Analytics or advertising cookies. Product checkout scripts (Lemon Squeezy) are not injected on this site at boot."),
             new("2. Strictly necessary storage",
                 "Strictly necessary: the ASP.NET Core culture cookie (.AspNetCore.Culture) to remember ESP/ENG, and Blazor Server circuit / antiforgery cookies required to render interactive components (e.g. the transactional simulator). Exempt from a commercial consent banner (LSSI art. 22.2) for these technical cookies."),
             new("3. Third-party fonts",
                 "Typography is loaded from Google Fonts (fonts.googleapis.com / fonts.gstatic.com) for display and UI typefaces. No advertising profile is created by Pennymatch from that request."),
             new("4. Product payment overlay",
-                "If you start a paid plan inside the product app, Lemon Squeezy or Paddle may set cookies on their own domains after checkout is clicked. Those cookies stay in the payment overlay and are not marketing analytics.")
+                "If you start a paid plan inside the product app, Lemon Squeezy may set cookies on its own domain after checkout is clicked. Those cookies stay in the payment overlay and are not marketing analytics.")
         ]
         :
         [
             new("1. Sin cookies de publicidad ni analítica",
-                "Este sitio de marketing no usa Hotjar, Google Analytics ni cookies publicitarias. Los scripts de checkout del producto (Lemon Squeezy / Paddle) no se inyectan al arrancar este sitio."),
+                "Este sitio de marketing no usa Hotjar, Google Analytics ni cookies publicitarias. Los scripts de checkout del producto (Lemon Squeezy) no se inyectan al arrancar este sitio."),
             new("2. Almacenamiento estrictamente necesario",
                 "Estrictamente necesario: la cookie de cultura ASP.NET Core (.AspNetCore.Culture) para recordar ESP/ENG, y cookies de circuito Blazor Server / antiforgery necesarias para componentes interactivos (p. ej. el simulador). Exento de banner comercial (art. 22.2 LSSI) para estas cookies técnicas."),
             new("3. Tipografías de tercero",
                 "La tipografía se carga desde Google Fonts (fonts.googleapis.com / fonts.gstatic.com). Pennymatch no crea un perfil publicitario a partir de esa petición."),
             new("4. Overlay de pago del producto",
-                "Si inicia un plan de pago dentro de la app de producto, Lemon Squeezy o Paddle pueden fijar cookies en su propio dominio tras pulsar checkout. Quedan encapsuladas en la pasarela; no son analítica de marketing.")
+                "Si inicia un plan de pago dentro de la app de producto, Lemon Squeezy puede fijar cookies en su propio dominio tras pulsar checkout. Quedan encapsuladas en la pasarela; no son analítica de marketing.")
         ];
 
     public static string SubprocessorsIntro(UiCulture culture) => culture.Code == "en"
-        ? "Subprocessors: PostgreSQL and Redis/Garnet act under Art. 28(2) GDPR. Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) powers the Penny assistant when enabled. Lemon Squeezy, LLC / Paddle Payments Ltd. are Merchant of Record (independent controllers) for the B2B SaaS fee — not mere collection subprocessors. No OpenAI/GPT in the authorised subprocessor list."
-        : "Subencargados: PostgreSQL y Redis/Garnet actúan bajo el Art. 28.2 RGPD. Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) potencia el asistente Penny cuando está activo. Lemon Squeezy, LLC / Paddle Payments Ltd. son Merchant of Record (responsables independientes) de la cuota SaaS B2B — no meros subencargados de cobro. No figura OpenAI/GPT en la lista autorizada.";
+        ? "Subprocessors: PostgreSQL and Redis/Garnet act under Art. 28(2) GDPR. Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) powers the Penny assistant when enabled. Lemon Squeezy, LLC is Merchant of Record (independent controller) for the B2B SaaS fee — not a mere collection subprocessor. No OpenAI/GPT in the authorised subprocessor list."
+        : "Subencargados: PostgreSQL y Redis/Garnet actúan bajo el Art. 28.2 RGPD. Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek) potencia el asistente Penny cuando está activo. Lemon Squeezy, LLC es Merchant of Record (responsable independiente) de la cuota SaaS B2B — no un mero subencargado de cobro. No figura OpenAI/GPT en la lista autorizada.";
 
     public static IReadOnlyList<SubprocessorEntry> Subprocessors(UiCulture culture) => culture.Code == "en"
         ?
@@ -151,8 +151,8 @@ internal static class LegalCatalog
                 "Homogeneous control of the perimeter middleware and tenant quotas in O(1).",
                 "Servers located in the European Economic Area (EEA)."),
             new(
-                "Lemon Squeezy, LLC / Paddle Payments Ltd.",
-                "Merchant of Record (independent controllers) for B2B SaaS subscription billing in the EEA. Not mere Art. 28(2) collection subprocessors.",
+                "Lemon Squeezy, LLC",
+                "Merchant of Record (independent controller) for B2B SaaS subscription billing in the EEA. Not a mere Art. 28(2) collection subprocessor.",
                 "European Economic Area (EEA)."),
             new(
                 "Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek)",
@@ -170,8 +170,8 @@ internal static class LegalCatalog
                 "Control homogéneo del middleware perimetral y cuotas de Tenant en O(1).",
                 "Servidores en el Espacio Económico Europeo (EEE)."),
             new(
-                "Lemon Squeezy, LLC / Paddle Payments Ltd.",
-                "Merchant of Record (responsables independientes) para la cuota SaaS B2B en el EEE. No son meros subencargados del Art. 28.2 respecto del cobro.",
+                "Lemon Squeezy, LLC",
+                "Merchant of Record (responsable independiente) para la cuota SaaS B2B en el EEE. No es un mero subencargado del Art. 28.2 respecto del cobro.",
                 "Espacio Económico Europeo (EEE)."),
             new(
                 "Hangzhou DeepSeek Artificial Intelligence Co., Ltd. (DeepSeek)",

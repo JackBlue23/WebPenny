@@ -21,11 +21,11 @@ It must cross authentication, authorization, persistence, and queues (`HasQueryF
 
 ## Hot-path RBAC
 
-Admin publishes Ready → Posted; Bookkeeper maps accounts; ReadOnly audits. Rotating an HMAC secret is not the same as connecting Xero OAuth.
+Admin publishes Ready → Posted; Bookkeeper maps accounts; ReadOnly audits. Rotating an HMAC secret is not the same as an ERP API connector: the destination remains CSV → Xero/QuickBooks/Holded.
 
 ## Fingerprints, AOT, and subprocessors
 
-SHA-256 idempotency keys bound to the tenant; append-only audit chain. Native AOT client. Legal notice lists PostgreSQL, Redis/Garnet, and **DeepSeek** for Penny (latent). **Zero OpenAI**. Lemon Squeezy / Paddle are MoRs for the SaaS fee, not for the ledger.
+SHA-256 idempotency keys bound to the tenant; append-only audit chain. Native AOT client. Legal notice lists PostgreSQL, Redis/Garnet, and **DeepSeek** for Penny (latent). **Zero OpenAI**. **Lemon Squeezy** is the MoR for the SaaS fee, not for the ledger.
 
 ## Clear limits
 

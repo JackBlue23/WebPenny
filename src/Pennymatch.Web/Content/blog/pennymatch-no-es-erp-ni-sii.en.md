@@ -20,7 +20,7 @@ The worst cost of financial middleware is not the monthly fee: it is the misunde
 
 - HMAC ingest from Stripe, Shopify, and Wise.  
 - Immutable PGC double-entry journals (668/768/129/477, 0.01 tolerance, three-layer ECB rates).  
-- CSV / OAuth toward Xero, QuickBooks, and Holded.  
+- Universal PGC double-entry CSV toward Xero, QuickBooks, and Holded (import; no one-click API connector).  
 - Bank-grade speed: O(1), Native AOT, idempotency (no duplicate entries), SHA-256.  
 - Penny with **DeepSeek** as a latent subprocessor.
 
@@ -28,9 +28,9 @@ The worst cost of financial middleware is not the monthly fee: it is the misunde
 
 - Replacing the ERP.  
 - Being **invoicing software**: it does not issue invoices to end customers.  
-- Filing tax returns for you.  
+- Filing tax returns or SII/AEAT/Veri*factu for you.  
 - Listing **OpenAI** as a subprocessor.  
-- Presenting Lemon Squeezy / Paddle as “the book’s destination” — they are the MoR for the **SaaS fee** (Lemon active; Paddle contingency).
+- Presenting Lemon Squeezy as “the book’s destination” — it is the MoR for the **SaaS fee**. Stripe/Shopify/Wise are sources to reconcile.
 
 ## Plans with a ceiling
 

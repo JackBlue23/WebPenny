@@ -37,9 +37,9 @@ internal static class DocsArticleBodies
           <li>Exporte <code>pennymatch_report.csv</code>, Xero o QuickBooks e impórtelo en su ERP (véase el manual CSV).</li>
         </ol>
         <h2>Planes</h2>
-        <p>Growth 1.000 tx/mes · Pro 5.000 · Enterprise 20.000 (techo finito). Alerta preventiva al 90&nbsp;%; gracia +10&nbsp;% antes del bloqueo duro. Facturación SaaS vía <strong>Lemon Squeezy</strong> (MoR activo; Paddle Billing v2 en contingencia).</p>
+        <p>Growth 1.000 tx/mes · Pro 5.000 · Enterprise 20.000 (techo finito). Alerta preventiva al 90&nbsp;%; gracia +10&nbsp;% antes del bloqueo duro. Facturación SaaS vía <strong>Lemon Squeezy</strong> (Merchant of Record). Pro/Enterprise incluyen onboarding white-glove (mapeo PGC + webhooks).</p>
         <h2>Qué NO incluye</h2>
-        <p>Pennymatch <strong>no es software de facturación</strong>: no emite facturas ni presenta modelos fiscales, y no sustituye Holded, Xero ni QuickBooks.</p>
+        <p>Pennymatch <strong>no es un ERP ni software de facturación</strong>: no emite facturas a clientes, no presenta modelos fiscales ni SII/AEAT/Veri*factu, y no sustituye Holded, Xero ni QuickBooks. Stripe/Shopify/Wise son fuentes a conciliar, no el cobro del plan.</p>
         """;
 
     private const string QuickEn = """
@@ -54,9 +54,9 @@ internal static class DocsArticleBodies
           <li>Export <code>pennymatch_report.csv</code>, Xero, or QuickBooks and import into your ERP (see the CSV manual).</li>
         </ol>
         <h2>Plans</h2>
-        <p>Growth 1,000 tx/month · Pro 5,000 · Enterprise 20,000 (finite ceiling). Preventive alert at 90%; +10% grace before hard block. SaaS billing via <strong>Lemon Squeezy</strong> (active MoR; Paddle Billing v2 as contingency).</p>
+        <p>Growth 1,000 tx/month · Pro 5,000 · Enterprise 20,000 (finite ceiling). Preventive alert at 90%; +10% grace before hard block. SaaS billing via <strong>Lemon Squeezy</strong> (Merchant of Record). Pro/Enterprise include white-glove onboarding (PGC mapping + webhooks).</p>
         <h2>What it does not include</h2>
-        <p>Pennymatch is <strong>not invoicing software</strong>: it does not issue invoices or file tax returns, and it does not replace Xero, QuickBooks, or Holded.</p>
+        <p>Pennymatch is <strong>not an ERP and not invoicing software</strong>: it does not issue customer invoices, does not file tax returns or SII/AEAT/Veri*factu, and does not replace Xero, QuickBooks, or Holded. Stripe/Shopify/Wise are ledger sources, not the plan checkout.</p>
         """;
 
     private const string WebhooksEs = """
@@ -71,7 +71,7 @@ internal static class DocsArticleBodies
           <li>Tras 3 descuadres consecutivos (&gt; 0,01 €) el circuit breaker pausa la ingesta hasta reactivación Admin.</li>
         </ol>
         <h2>Wise y MoR de ventas</h2>
-        <p>Wise aporta liquidaciones; Lemon Squeezy puede asentar ventas bajo comerciante de registro del <em>tenant</em>. No confunda eso con pagar el plan Growth/Pro/Enterprise de Pennymatch (también Lemon Squeezy / Paddle como MoR SaaS).</p>
+        <p>Wise aporta liquidaciones. No confunda las fuentes Stripe/Shopify/Wise (datos a conciliar) con pagar el plan Growth/Pro/Enterprise de Pennymatch: la cuota SaaS la cobra <strong>Lemon Squeezy</strong> (Merchant of Record).</p>
         <h2>Qué no hacer</h2>
         <p>No escriba aquí lógica de emisión de facturas ni de modelos fiscales. El destino del evento es el libro PGC interno y el CSV hacia su ERP.</p>
         """;
@@ -88,7 +88,7 @@ internal static class DocsArticleBodies
           <li>After 3 consecutive imbalances (&gt; 0.01 EUR) the circuit breaker pauses ingest until an Admin reactivates it.</li>
         </ol>
         <h2>Wise and sales MoR</h2>
-        <p>Wise contributes settlements; Lemon Squeezy can post sales under the tenant’s merchant-of-record. Do not confuse that with paying Pennymatch Growth/Pro/Enterprise (also Lemon Squeezy / Paddle as SaaS MoR).</p>
+        <p>Wise contributes settlements. Do not confuse Stripe/Shopify/Wise sources (data to reconcile) with paying Pennymatch Growth/Pro/Enterprise: the SaaS fee is collected by <strong>Lemon Squeezy</strong> (Merchant of Record).</p>
         <h2>What not to do</h2>
         <p>Do not put invoice issuance or tax-return logic here. The event’s destination is the internal PGC ledger and CSV into your ERP.</p>
         """;
@@ -177,9 +177,9 @@ internal static class DocsArticleBodies
           <li>Valide que |debe − haber| cuadra por asiento antes de cerrar el periodo en Holded.</li>
         </ol>
         <h2>Xero / QuickBooks Online</h2>
-        <p>Opcional: OAuth en <strong>Conexiones</strong> para publicar fichas Ready. El CSV sigue siendo la red de seguridad si no conecta OAuth. Un segundo publish de un Posted se rechaza (inmutabilidad).</p>
+        <p>No hay conector API «1 clic» hacia el ERP. Descarga el CSV específico (columnas Date / Account / Debit / Credit / Description alineadas al PGC 668/768/129/477, tolerancia 0,01 €) e impórtalo en Xero o QuickBooks. Un segundo sellado de un Posted se rechaza (inmutabilidad).</p>
         <h2>Importante</h2>
-        <p>El CSV <strong>no</strong> es una declaración fiscal ni el libro oficial. Es un fichero de trabajo para su ERP / gestor (Holded, Xero o QuickBooks).</p>
+        <p>El CSV <strong>no</strong> es una declaración fiscal ni el libro oficial. Es un fichero de trabajo para su ERP / gestor (Holded, Xero o QuickBooks). Pennymatch no presenta SII/AEAT/Veri*factu.</p>
         """;
 
     private const string ErpEn = """
@@ -196,9 +196,9 @@ internal static class DocsArticleBodies
           <li>Validate |debit − credit| balances per journal before closing the period in Holded.</li>
         </ol>
         <h2>Xero / QuickBooks Online</h2>
-        <p>Optional: OAuth under <strong>Connections</strong> to publish Ready cards. CSV remains the safety net without OAuth. A second publish of a Posted journal is rejected (immutability).</p>
+        <p>There is no one-click API connector into the ERP. Download the tailored CSV (Date / Account / Debit / Credit / Description columns aligned to PGC 668/768/129/477, 0.01 tolerance) and import it into Xero or QuickBooks. A second seal of a Posted journal is rejected (immutability).</p>
         <h2>Important</h2>
-        <p>The CSV is <strong>not</strong> a tax filing or the official books. It is a working file for your ERP / advisor (Xero, QuickBooks, or Holded).</p>
+        <p>The CSV is <strong>not</strong> a tax filing or the official books. It is a working file for your ERP / advisor (Xero, QuickBooks, or Holded). Pennymatch does not file SII/AEAT/Veri*factu.</p>
         """;
 
     private const string ScopeEs = """
@@ -208,8 +208,8 @@ internal static class DocsArticleBodies
         <ul>
           <li><strong>No es un ERP</strong> — no sustituye Holded, Xero, QuickBooks, Sage ni A3.</li>
           <li><strong>No es software de facturación</strong> — no emite facturas a clientes finales.</li>
-          <li><strong>No presenta modelos fiscales</strong> por usted. El impuesto de Shopify se mapea a cuenta <strong>477</strong> cuando viene en el origen (mapeo contable).</li>
-          <li><strong>No es la pasarela</strong> ni un banco. Lemon Squeezy / Paddle cobran la cuota SaaS (MoR independientes); el dinero de su tienda lo mueve Stripe/Shopify/Wise/MoR de ventas.</li>
+          <li><strong>No presenta modelos fiscales ni SII/AEAT/Veri*factu</strong>. El impuesto de Shopify se mapea a cuenta <strong>477</strong> cuando viene en el origen (mapeo contable).</li>
+          <li><strong>No es la pasarela</strong> ni un banco. <strong>Lemon Squeezy</strong> cobra la cuota SaaS (MoR); el dinero de su tienda lo mueve Stripe/Shopify/Wise como fuentes a conciliar.</li>
           <li><strong>No usa OpenAI</strong> en el copy legal de subencargados: el asistente Penny declara DeepSeek (latente mientras el flag esté apagado).</li>
         </ul>
         <h2>Planes (techos)</h2>
@@ -223,8 +223,8 @@ internal static class DocsArticleBodies
         <ul>
           <li><strong>Not an ERP</strong> — does not replace Xero, QuickBooks, Holded, Sage, or A3.</li>
           <li><strong>Not invoicing software</strong> — does not issue invoices to end customers.</li>
-          <li><strong>Does not file tax returns</strong> for you. Shopify tax maps to account <strong>477</strong> when present on the source (ledger mapping only).</li>
-          <li><strong>Not the payment gateway</strong> or a bank. Lemon Squeezy / Paddle collect the SaaS fee (independent MoRs); your store’s money moves via Stripe/Shopify/Wise/sales MoR.</li>
+          <li><strong>Does not file tax returns or SII/AEAT/Veri*factu</strong>. Shopify tax maps to account <strong>477</strong> when present on the source (ledger mapping only).</li>
+          <li><strong>Not the payment gateway</strong> or a bank. <strong>Lemon Squeezy</strong> collects the SaaS fee (MoR); your store’s money moves via Stripe/Shopify/Wise as sources to reconcile.</li>
           <li><strong>No OpenAI</strong> in legal subprocessor copy: the Penny assistant declares DeepSeek (latent while the flag is off).</li>
         </ul>
         <h2>Plans (ceilings)</h2>
@@ -241,7 +241,7 @@ internal static class DocsArticleBodies
           <li>Cifrado y MFA en superficie de seguridad del producto.</li>
         </ul>
         <h2>Privacidad y subencargados</h2>
-        <p>PostgreSQL y Redis/Garnet como subencargados. <strong>DeepSeek</strong> para Penny (latente si <code>IsPennyAiEnabled</code> es falso). <strong>Cero OpenAI</strong> en el aviso de subencargados. Lemon Squeezy (activo) y Paddle (contingencia) actúan como MoR independientes para la cuota SaaS B2B — no como destino del producto contable.</p>
+        <p>PostgreSQL y Redis/Garnet como subencargados. <strong>DeepSeek</strong> para Penny (latente si <code>IsPennyAiEnabled</code> es falso). <strong>Cero OpenAI</strong> en el aviso de subencargados. <strong>Lemon Squeezy</strong> actúa como MoR independiente para la cuota SaaS B2B — no como destino del producto contable.</p>
         <h2>Hot cache O(1)</h2>
         <p>Límites de plan y uso por tenant se resuelven en caché caliente en el camino del webhook. Ideal para gatekeepers sin materializar waterfalls.</p>
         """;
@@ -256,7 +256,7 @@ internal static class DocsArticleBodies
           <li>Encryption and MFA on the product security surface.</li>
         </ul>
         <h2>Privacy and subprocessors</h2>
-        <p>PostgreSQL and Redis/Garnet as subprocessors. <strong>DeepSeek</strong> for Penny (latent while <code>IsPennyAiEnabled</code> is false). <strong>Zero OpenAI</strong> in the subprocessor notice. Lemon Squeezy (active) and Paddle (contingency) act as independent MoRs for the B2B SaaS fee — not as the accounting product destination.</p>
+        <p>PostgreSQL and Redis/Garnet as subprocessors. <strong>DeepSeek</strong> for Penny (latent while <code>IsPennyAiEnabled</code> is false). <strong>Zero OpenAI</strong> in the subprocessor notice. <strong>Lemon Squeezy</strong> acts as the independent MoR for the B2B SaaS fee — not as the accounting product destination.</p>
         <h2>O(1) hot cache</h2>
         <p>Plan limits and per-tenant usage resolve from a hot cache on the webhook path. Ideal for gatekeepers without materializing waterfalls.</p>
         """;
@@ -271,7 +271,7 @@ internal static class DocsArticleBodies
             <tr><td>Enterprise</td><td>20.000 (finito)</td><td>399 € / $439</td></tr>
           </tbody>
         </table>
-        <p>Alerta preventiva al 90&nbsp;% del techo. Checkout SaaS vía Lemon Squeezy; Paddle Billing v2 preparado como contingencia de plataforma.</p>
+        <p>Alerta preventiva al 90&nbsp;% del techo. Checkout SaaS vía <strong>Lemon Squeezy</strong> (Merchant of Record). Pro/Enterprise: onboarding white-glove (mapeo PGC + webhooks). Stripe/Shopify/Wise = fuentes a conciliar.</p>
         """;
 
     private const string PlanEn = """
@@ -284,7 +284,7 @@ internal static class DocsArticleBodies
             <tr><td>Enterprise</td><td>20,000 (finite)</td><td>€399 / $439</td></tr>
           </tbody>
         </table>
-        <p>Preventive alert at 90% of ceiling. SaaS checkout via Lemon Squeezy; Paddle Billing v2 prepared as platform contingency.</p>
+        <p>Preventive alert at 90% of ceiling. SaaS checkout via <strong>Lemon Squeezy</strong> (Merchant of Record). Pro/Enterprise: white-glove onboarding (PGC mapping + webhooks). Stripe/Shopify/Wise = sources to reconcile.</p>
         """;
 
     private const string IdemEs = """
