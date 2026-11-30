@@ -19,15 +19,33 @@ public sealed class AppOptions
     /// </summary>
     public string ProductBaseUrl { get; set; } = "http://localhost:5288";
 
-    /// <summary>Client login path. May include query stub like /login?returnUrl=</summary>
-    public string LoginPath { get; set; } = "/login?returnUrl=";
+    /// <summary>
+    /// Public production origin for canonical, hreflang, Open Graph and sitemap.
+    /// Must never be localhost — SEO tags fall back to https://pennymatch.com.
+    /// </summary>
+    public string PublicBaseUrl { get; set; } = "https://pennymatch.com";
 
+    /// <summary>Client login path. Prefer a concrete returnUrl (e.g. /login?returnUrl=dashboard).</summary>
+    public string LoginPath { get; set; } = "/login?returnUrl=dashboard";
+
+    /// <summary>
+    /// Primary capture CTA path on Pennymatch.Client. Must be the register form,
+    /// never login (e.g. <c>/register</c>). Login-shaped values are rejected at link build.
+    /// </summary>
     public string RegisterPath { get; set; } = "/register";
 
     /// <summary>
-    /// Demo CTA target. Absolute URL, path under ProductBaseUrl, page anchor (#...), or mailto:.
+    /// Pricing-card checkout path under <see cref="ProductBaseUrl"/>.
+    /// Query params <c>plan</c>, <c>interval</c>, and <c>currency</c> are appended by
+    /// <c>AuthLinkService.BuildPricingRegisterUrl</c> (e.g. <c>/register?plan=pro</c>).
     /// </summary>
-    public string DemoPath { get; set; } = "#demo";
+    public string PricingRegisterPath { get; set; } = "/register";
+
+    /// <summary>
+    /// Secondary CTA target. Absolute URL, path under ProductBaseUrl, site-relative path (/docs),
+    /// page anchor (#...), or mailto:. Default: integration manuals hub.
+    /// </summary>
+    public string DemoPath { get; set; } = "/docs";
 
     /// <summary>
     /// Optional cookie name shared with the product app when both are same-site.
