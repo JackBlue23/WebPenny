@@ -43,17 +43,20 @@ The `.csproj` also runs `npm run css:build` before compile when `node_modules` i
 | `App:ApiBaseUrl` | Pennymatch.Api | `http://localhost:5199/` |
 | `App:ProductBaseUrl` | Pennymatch.Client origin | `http://localhost:5288` |
 | `App:LoginPath` | Client login (secondary CTA) | `/login?returnUrl=dashboard` |
-| `App:RegisterPath` | Primary product / trial CTA | `/login?returnUrl=dashboard` |
+| `App:RegisterPath` | Primary product / trial CTA | `/register` |
+| `App:PricingRegisterPath` | Pricing-card checkout | `/register?plan=&interval=&currency=` |
 | `App:DemoPath` | Secondary CTA (manuals) | `/docs` |
 | `App:SessionCookieName` | Optional same-site session cookie | _(empty)_ |
+| `Billing:EnableAnnualPlans` | Yearly toggle + Lemon yearly SKUs | `false` |
 
 Resolved CTAs in Development:
 
-- Primary / trial → `http://localhost:5288/login?returnUrl=dashboard`
+- Primary / trial → `http://localhost:5288/register`
+- Pricing plan → `http://localhost:5288/register?plan=pro&interval=monthly&currency=EUR`
 - Login (nav secondary) → `http://localhost:5288/login?returnUrl=dashboard`
 - Manuals → `/docs` (also `/manuales`)
 
-Blank Client `/auth/register` is intentionally unused until that page ships.
+Do not point capture CTAs at `/login`. Flip `Billing:EnableAnnualPlans` to `true` only after yearly Lemon Squeezy variant IDs exist.
 
 ## Brand
 

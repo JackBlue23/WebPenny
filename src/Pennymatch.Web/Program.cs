@@ -11,6 +11,7 @@ using Pennymatch.Web.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.Configure<AppOptions>(builder.Configuration.GetSection(AppOptions.SectionName));
+builder.Services.Configure<BillingOptions>(builder.Configuration.GetSection(BillingOptions.SectionName));
 builder.Services.AddSingleton<AuthLinkService>();
 builder.Services.AddSingleton<BlogContentService>();
 builder.Services.AddSingleton<DocsCatalogService>();
@@ -60,6 +61,14 @@ builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
 
 var app = builder.Build();
+
+var missingEn = SiteCatalog.MissingEnKeys();
+var missingEs = SiteCatalog.MissingEsKeys();
+if (missingEn.Count > 0 || missingEs.Count > 0)
+{
+    throw new InvalidOperationException(
+        $"SiteCatalog ES/EN parity failed. Missing EN: [{string.Join(", ", missingEn)}]. Missing ES: [{string.Join(", ", missingEs)}].");
+}
 
 if (!app.Environment.IsDevelopment())
 {

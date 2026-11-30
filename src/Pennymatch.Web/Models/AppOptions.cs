@@ -29,16 +29,15 @@ public sealed class AppOptions
     public string LoginPath { get; set; } = "/login?returnUrl=dashboard";
 
     /// <summary>
-    /// Primary product CTA path. Points at Client login with dashboard return
-    /// (blank /auth/register is avoided until Client register ships).
+    /// Primary capture CTA path on Pennymatch.Client. Must be the register form,
+    /// never login (e.g. <c>/register</c>). Login-shaped values are rejected at link build.
     /// </summary>
-    public string RegisterPath { get; set; } = "/login?returnUrl=dashboard";
+    public string RegisterPath { get; set; } = "/register";
 
     /// <summary>
     /// Pricing-card checkout path under <see cref="ProductBaseUrl"/>.
     /// Query params <c>plan</c>, <c>interval</c>, and <c>currency</c> are appended by
-    /// <c>AuthLinkService.BuildPricingRegisterUrl</c>. Override in QA/Prod if Client
-    /// still lacks <c>/register</c> (e.g. temporary login fallback).
+    /// <c>AuthLinkService.BuildPricingRegisterUrl</c> (e.g. <c>/register?plan=pro</c>).
     /// </summary>
     public string PricingRegisterPath { get; set; } = "/register";
 

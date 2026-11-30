@@ -10,22 +10,25 @@
             <p class="pricing-subtitle">@T("Pricing.TrialNote")</p>
         </header>
 
-        <div class="pricing-controls" role="group" aria-label="@T("Pricing.BillingAria")">
-            <div class="pricing-segment" role="group" aria-label="@T("Pricing.BillingAria")">
-                <button type="button"
-                        class="pricing-chip @(!_yearly ? "is-active" : null)"
-                        aria-pressed="@(!_yearly)"
-                        @onclick="() => SetYearlyAsync(false)">
-                    @T("Pricing.Monthly")
-                </button>
-                <button type="button"
-                        class="pricing-chip @(_yearly ? "is-active" : null)"
-                        aria-pressed="@_yearly"
-                        @onclick="() => SetYearlyAsync(true)">
-                    @T("Pricing.Yearly")
-                </button>
-                <span class="pricing-save">@T("Pricing.SaveBadge")</span>
-            </div>
+        <div class="pricing-controls" role="group" aria-label="@(Auth.AnnualPlansEnabled ? T("Pricing.BillingAria") : T("Pricing.CurrencyAria"))">
+            @if (Auth.AnnualPlansEnabled)
+            {
+                <div class="pricing-segment" role="group" aria-label="@T("Pricing.BillingAria")">
+                    <button type="button"
+                            class="pricing-chip @(!_yearly ? "is-active" : null)"
+                            aria-pressed="@(!_yearly)"
+                            @onclick="() => SetYearlyAsync(false)">
+                        @T("Pricing.Monthly")
+                    </button>
+                    <button type="button"
+                            class="pricing-chip @(_yearly ? "is-active" : null)"
+                            aria-pressed="@_yearly"
+                            @onclick="() => SetYearlyAsync(true)">
+                        @T("Pricing.Yearly")
+                    </button>
+                    <span class="pricing-save">@T("Pricing.SaveBadge")</span>
+                </div>
+            }
             <div class="pricing-segment" role="group" aria-label="@T("Pricing.CurrencyAria")">
                 <button type="button"
                         class="pricing-chip @(_currencyUsd ? null : "is-active")"
@@ -128,6 +131,11 @@
 
     protected override void OnInitialized()
     {
+        if (!Auth.AnnualPlansEnabled)
+        {
+            _yearly = false;
+        }
+
         ApplyCulture();
     }
 
@@ -151,7 +159,7 @@
                 && raw.Contains('"')
                 && TryParseBilling(raw, out var yearly, out var usd))
             {
-                _yearly = yearly;
+                _yearly = Auth.AnnualPlansEnabled && yearly;
                 _currencyUsd = usd;
                 await InvokeAsync(StateHasChanged);
             }
@@ -169,6 +177,12 @@
 
     private async Task SetYearlyAsync(bool yearly)
     {
+        if (!Auth.AnnualPlansEnabled)
+        {
+            _yearly = false;
+            return;
+        }
+
         _yearly = yearly;
         await PersistBillingAsync();
     }

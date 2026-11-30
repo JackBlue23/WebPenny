@@ -5,14 +5,19 @@ namespace Pennymatch.Web.Services;
 
 public sealed class AuthLinkService
 {
+    private const string RegisterFallback = "/register";
+
     private readonly AppOptions _options;
+    private readonly BillingOptions _billing;
     private readonly IHttpContextAccessor _httpContextAccessor;
 
     public AuthLinkService(
         IOptions<AppOptions> options,
+        IOptions<BillingOptions> billing,
         IHttpContextAccessor httpContextAccessor)
     {
         _options = options.Value;
+        _billing = billing.Value;
         _httpContextAccessor = httpContextAccessor;
     }
 
@@ -29,12 +34,14 @@ public sealed class AuthLinkService
     public string LoginUrl => BuildLoginUrl(includeReturnUrl: true);
 
     /// <summary>
-    /// Primary product CTA. Default: http://localhost:5288/login?returnUrl=dashboard
-    /// (avoids blank Client /auth/register until that page ships).
+    /// True when yearly Lemon SKUs are live. Until then the pricing table stays monthly-only.
     /// </summary>
-    public string RegisterUrl => Combine(ProductBaseUrl, string.IsNullOrWhiteSpace(_options.RegisterPath)
-        ? "/login?returnUrl=dashboard"
-        : _options.RegisterPath);
+    public bool AnnualPlansEnabled => _billing.EnableAnnualPlans;
+
+    /// <summary>
+    /// Primary capture CTA. Always the Client register form, never login.
+    /// </summary>
+    public string RegisterUrl => Combine(ProductBaseUrl, CaptureRegisterPath(_options.RegisterPath));
 
     public string DemoUrl => ResolveDemo(_options.DemoPath);
 
@@ -48,11 +55,9 @@ public sealed class AuthLinkService
     /// </summary>
     public string BuildPricingRegisterUrl(string plan, bool yearly, string currency)
     {
-        var path = string.IsNullOrWhiteSpace(_options.PricingRegisterPath)
-            ? "/register"
-            : _options.PricingRegisterPath.Trim();
+        var path = CaptureRegisterPath(_options.PricingRegisterPath);
 
-        var interval = yearly ? "yearly" : "monthly";
+        var interval = yearly && AnnualPlansEnabled ? "yearly" : "monthly";
         var planValue = string.IsNullOrWhiteSpace(plan) ? "growth" : plan.Trim().ToLowerInvariant();
         var currencyValue = string.IsNullOrWhiteSpace(currency)
             ? "EUR"
@@ -154,6 +159,24 @@ public sealed class AuthLinkService
         }
 
         return Combine(ProductBaseUrl, path);
+    }
+
+    /// <summary>
+    /// Capture CTAs must land on <c>/register</c>. A leftover <c>/login</c> config is treated as misconfiguration.
+    /// </summary>
+    internal static string CaptureRegisterPath(string? configured)
+    {
+        var path = string.IsNullOrWhiteSpace(configured) ? RegisterFallback : configured.Trim();
+        var queryAt = path.IndexOf('?');
+        var route = queryAt >= 0 ? path[..queryAt] : path;
+        var normalized = route.TrimEnd('/');
+        if (normalized.Equals("/login", StringComparison.OrdinalIgnoreCase)
+            || normalized.EndsWith("/login", StringComparison.OrdinalIgnoreCase))
+        {
+            return RegisterFallback;
+        }
+
+        return path;
     }
 
     private static string NormalizeBase(string url)
